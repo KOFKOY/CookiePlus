@@ -73,11 +73,20 @@
             <span id="item-count" class="item-count">0 项</span>
         </div>
 
+        <!-- 批量操作栏 -->
+        <div class="action-bar">
+            <button id="btn-add-cookie" class="action-main-btn" style="display: none;">新增 Cookie</button>
+            <button id="btn-batch-delete" class="action-main-btn action-main-btn-danger">批量删除</button>
+        </div>
+
         <!-- 数据表格区域 -->
         <div class="table-wrapper">
             <table class="data-table">
                 <thead>
                     <tr>
+                        <th class="col-select">
+                            <input type="checkbox" id="select-all-checkbox" title="全选/取消全选" />
+                        </th>
                         <th class="col-name">名称</th>
                         <th class="col-value">值</th>
                         <th class="col-actions">操作</th>

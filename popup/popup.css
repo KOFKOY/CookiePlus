@@ -225,6 +225,46 @@ body {
 }
 
 /* ============================================
+   批量操作栏
+   ============================================ */
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: var(--md-surface);
+}
+
+.action-main-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--md-primary);
+    background: var(--md-primary-container);
+    cursor: pointer;
+    transition: background var(--md-transition), filter var(--md-transition);
+}
+
+.action-main-btn:hover {
+    filter: brightness(1.03);
+}
+
+.action-main-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+}
+
+.action-main-btn-danger {
+    color: var(--md-on-error-container);
+    background: var(--md-error-container);
+}
+
+/* ============================================
    数据表格
    ============================================ */
 .table-wrapper {
@@ -277,14 +317,17 @@ body {
 }
 
 /* 列宽分配 */
+.col-select {
+    width: 8%;
+    text-align: center;
+}
+
 .col-name {
-    width: 25%;
-    /* 稍微缩小名称列 */
+    width: 22%;
 }
 
 .col-value {
-    width: 50%;
-    /* 增加值列宽度 */
+    width: 45%;
 }
 
 .col-actions {
@@ -321,6 +364,23 @@ body {
 
 .data-table tbody tr:hover {
     background: var(--md-surface-container-low);
+}
+
+.data-table tbody tr.row-selected {
+    background: var(--md-primary-container);
+}
+
+.cell-select {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.select-checkbox {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--md-primary);
+    cursor: pointer;
 }
 
 /* 操作按钮容器 */
