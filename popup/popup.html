@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Plus</title>
+    <!-- <link href="google.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        /* 临时内联 SVG 样式补丁，以防 CSS 加载延迟 */
+        svg {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <header class="top-bar">
+            <!-- Icon: Cookie -->
+            <svg class="top-bar-icon" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-4.41 3.59-8 8-8s8 3.59 8 8-4.41 8-8 8zm0-14c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm4-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+            </svg>
+            <h1 class="top-bar-title">Cookie Plus</h1>
+            <button id="btn-refresh" class="icon-btn" title="刷新数据">
+                <!-- Icon: Refresh -->
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-8 3.58-8 8s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Tab 导航栏 -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="cookie">
+                <!-- Icon: Cookie (Small) -->
+                <svg class="tab-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-4.41 3.59-8 8-8s8 3.59 8 8-4.41 8-8 8zm0-14c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm4-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+                </svg>
+                <span class="tab-label">Cookie</span>
+            </button>
+            <button class="tab" data-tab="localStorage">
+                <!-- Icon: Hard Drive -->
+                <svg class="tab-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M12 11a1.5 1.5 0 011.5 1.5c0 .82-.68 1.5-1.5 1.5s-1.5-.68-1.5-1.5c0-.83.67-1.5 1.5-1.5m6.5-6H5.5C4.67 5 4 5.67 4 6.5l.01 11c0 .83.66 1.5 1.49 1.5h13c.83 0 1.5-.67 1.5-1.5v-11c0-.83-.67-1.5-1.5-1.5zM17 17H7v-2h10v2zm0-4H7V7h10v6z" />
+                </svg>
+                <span class="tab-label">本地存储</span>
+            </button>
+            <button class="tab" data-tab="sessionStorage">
+                <!-- Icon: Schedule -->
+                <svg class="tab-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                </svg>
+                <span class="tab-label">会话存储</span>
+            </button>
+        </nav>
+
+        <!-- 当前域名信息 -->
+        <div class="domain-bar">
+            <!-- Icon: Language (Globe) -->
+            <svg class="domain-icon" viewBox="0 0 24 24">
+                <path
+                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.008 8.008 0 015.08 16zm2.95-8H5.08a8.008 8.008 0 013.93-3.56A15.65 15.65 0 007.63 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-3.93 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" />
+            </svg>
+            <span id="current-domain" class="domain-text">加载中...</span>
+            <span id="item-count" class="item-count">0 项</span>
+        </div>
+
+        <!-- 数据表格区域 -->
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="col-name">名称</th>
+                        <th class="col-value">值</th>
+                        <th class="col-actions">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="data-body">
+                    <!-- 动态填充 -->
+                </tbody>
+            </table>
+
+            <!-- 空状态提示 -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <!-- Icon: Inbox -->
+                <svg class="empty-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z" />
+                </svg>
+                <p class="empty-text">暂无数据</p>
+            </div>
+
+            <!-- 加载状态 -->
+            <div id="loading-state" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">加载中...</p>
+            </div>
+        </div>
+
+        <!-- Toast 提示 -->
+        <div id="toast" class="toast" style="display: none;">
+            <!-- Icon: Check Circle -->
+            <svg class="toast-icon" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <span id="toast-message" class="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- 编辑对话框 -->
+    <div id="edit-dialog-overlay" class="dialog-overlay" style="display: none;">
+        <div class="dialog">
+            <h2 class="dialog-title">编辑数据</h2>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label class="input-label" for="edit-key">名称</label>
+                    <input type="text" id="edit-key" class="input-field" placeholder="输入名称" />
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="edit-value">值</label>
+                    <textarea id="edit-value" class="input-field textarea" placeholder="输入值" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="dialog-actions">
+                <button id="btn-cancel" class="btn btn-text">取消</button>
+                <button id="btn-save" class="btn btn-filled">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认对话框 -->
+    <div id="delete-dialog-overlay" class="dialog-overlay" style="display: none;">
+        <div class="dialog">
+            <h2 class="dialog-title">确认删除</h2>
+            <div class="dialog-content">
+                <p class="dialog-text">确定要删除 <strong id="delete-key-name"></strong> 吗？</p>
+            </div>
+            <div class="dialog-actions">
+                <button id="btn-delete-cancel" class="btn btn-text">取消</button>
+                <button id="btn-delete-confirm" class="btn btn-filled btn-danger">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
