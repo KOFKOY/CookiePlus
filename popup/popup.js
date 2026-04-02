@@ -25,7 +25,8 @@ const toastMessage = document.getElementById('toast-message');
 // 顶部工具栏
 const btnRefresh = document.getElementById('btn-refresh');
 const btnBatchDelete = document.getElementById('btn-batch-delete');
-const btnAddCookie = document.getElementById('btn-add-cookie');
+// 虽然 id 沿用 cookie，但在逻辑上已扩展为“可新增的存储”通用按钮
+const btnAddItem = document.getElementById('btn-add-cookie');
 const selectAllCheckbox = document.getElementById('select-all-checkbox');
 
 // 编辑对话框
@@ -103,7 +104,7 @@ function bindToolbarEvents() {
         openDeleteDialog([...selectedItemIds]);
     });
 
-    btnAddCookie.addEventListener('click', () => {
+    btnAddItem.addEventListener('click', () => {
         editingItem = { isNew: true, key: '', value: '', rawCookie: null };
         openEditDialog('', '');
     });
@@ -128,7 +129,9 @@ function bindToolbarEvents() {
 }
 
 function updateToolbarByTab() {
-    btnAddCookie.style.display = currentTab === 'cookie' ? 'inline-flex' : 'none';
+    const canAdd = currentTab === 'cookie' || currentTab === 'localStorage';
+    btnAddItem.style.display = canAdd ? 'inline-flex' : 'none';
+    btnAddItem.textContent = currentTab === 'cookie' ? '新增 Cookie' : '新增本地存储';
     updateBatchDeleteButtonState();
 }
 
@@ -478,7 +481,7 @@ async function handleSave() {
             await setCookie(newKey, newValue, editingItem?.rawCookie || null);
         } else {
             // 如果 key 改变了，先删除旧的
-            if (editingItem && editingItem.key !== newKey) {
+            if (editingItem && !editingItem.isNew && editingItem.key !== newKey) {
                 await removeStorageItem(editingItem.key);
             }
             await setStorageItem(newKey, newValue);
